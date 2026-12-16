@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Analiz Sayfası — Tasarım Örneği</title>
+<style>
+  :root{
+    --bg:#0a0f16;
+    --bg2:#0f1620;
+    --card:#131c28;
+    --card2:#18232f;
+    --text:#eef2f7;
+    --muted:#8ea0b5;
+    --line:#1f2c3b;
+    --gold:#e0b04a;
+    --gold2:#b8872c;
+    --green:#22c55e;
+    --blue:#1ea7fd;
+    --blue2:#0e86d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #12202f 0%, var(--bg) 55%, #070b10 100%);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 16px 48px;
+  }
+
+  .demo-banner{
+    width:100%;
+    max-width:440px;
+    background:#2a1f0a;
+    border:1px solid #6b4e0f;
+    color:#fbbf24;
+    font-size:12px;
+    font-weight:700;
+    text-align:center;
+    padding:6px 10px;
+    border-radius:999px;
+    margin-bottom:18px;
+    letter-spacing:.4px;
+  }
+
+  .profile-wrap{
+    position:relative;
+    width:150px;
+    height:150px;
+    margin-bottom:14px;
+  }
+  .profile{
+    width:150px;height:150px;border-radius:50%;
+    background:
+      radial-gradient(circle at 35% 30%, #2c3d52 0%, #16202c 60%, #0b1118 100%);
+    border:4px solid var(--gold);
+    box-shadow:
+      0 0 0 4px rgba(30,167,253,.25),
+      0 0 34px rgba(30,167,253,.45);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .profile .initials{
+    font-size:46px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(180deg,#ffe6a3,#c9922e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .profile .ring-text{
+    position:absolute;bottom:16px;left:0;right:0;text-align:center;
+    font-size:8px;letter-spacing:1.5px;color:#d7b25c;font-weight:700;
+  }
+  .verified{
+    position:absolute;right:2px;bottom:8px;
+    width:40px;height:40px;border-radius:50%;
+    background:#0d1620;border:2px solid #0d1620;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 16px rgba(34,197,94,.6);
+  }
+  .verified .dot{
+    width:32px;height:32px;border-radius:50%;
+    background:linear-gradient(180deg,#2ee06a,#14b84a);
+    display:flex;align-items:center;justify-content:center;
+    color:#06210f;font-weight:900;font-size:18px;
+  }
+
+  h1{
+    font-size:30px;
+    font-weight:800;
+    text-align:center;
+    line-height:1.2;
+    margin-bottom:8px;
+    max-width:380px;
+  }
+  h1 .sep{color:var(--blue)}
+
+  .status{
+    display:flex;align-items:center;gap:8px;
+    color:#c7d3e0;font-size:14px;font-weight:600;
+    margin-bottom:22px;
+  }
+  .status .live-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 10px var(--green);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.55;transform:scale(.85)}
+  }
+
+  .features{
+    width:100%;
+    max-width:440px;
+    background:linear-gradient(180deg, rgba(24,35,47,.95), rgba(16,24,33,.95));
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+  }
+  .feature{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 6px;
+  }
+  .feature + .feature{border-top:1px solid var(--line)}
+  .ficon{
+    flex:0 0 44px;height:44px;border-radius:12px;
+    background:#12202c;
+    border:1px solid #1d3040;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blue);
+  }
+  .ficon svg{width:22px;height:22px}
+  .ftitle{font-size:16px;font-weight:700;margin-bottom:2px}
+  .fdesc{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+  .cta{
+    width:100%;max-width:440px;
+    padding:16px 18px;
+    border:none;border-radius:999px;
+    background:linear-gradient(180deg,#3bb8ff,#0b82d6);
+    color:#03212f;
+    font-size:17px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    cursor:pointer;
+    box-shadow:0 12px 30px rgba(30,167,253,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(30,167,253,.45)}
+  .cta:active{transform:translateY(0)}
+  .cta svg{width:20px;height:20px}
+
+  .tabbar{
+    margin-top:22px;
+    width:100%;max-width:440px;
+    display:flex;justify-content:space-around;
+    color:var(--blue);
+    font-size:12px;
+    padding:10px 0 0;
+    border-top:1px solid var(--line);
+    opacity:.85;
+  }
+  .tabbar div{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .tabbar svg{width:20px;height:20px}
+
+  /* Kupon kartı (statik görsel) */
+  .coupon{
+    width:100%;max-width:440px;
+    margin-top:28px;
+    background:#f4f6f8;
+    color:#1a232e;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 24px 50px rgba(0,0,0,.5);
+    font-size:13px;
+  }
+  .coupon-head{
+    background:linear-gradient(180deg,#1f7a3f,#15622f);
+    color:#fff;
+    padding:12px 14px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-weight:700;font-size:13px;
+  }
+  .coupon-head .earn{font-size:15px;font-weight:800}
+  .coupon-meta{
+    display:grid;grid-template-columns:1fr 1fr;
+    background:#eef2f6;
+    border-bottom:1px solid #d7dee6;
+    font-size:12.5px;
+  }
+  .coupon-meta div{
+    padding:10px 14px;
+    display:flex;justify-content:space-between;gap:8px;
+  }
+  .coupon-meta div + div{border-left:1px solid #d7dee6}
+  .coupon-meta b{color:#0c1a26}
+  .coupon-meta .label{color:#5b6b7d}
+  .leg{
+    padding:12px 14px;
+    border-bottom:1px solid #e2e8ee;
+  }
+  .leg:last-child{border-bottom:none}
+  .leg-top{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:6px;
+  }
+  .leg-team{font-weight:800;font-size:14px;color:#12202e}
+  .leg-score{font-size:11.5px;color:#5b6b7d;font-weight:700}
+  .leg-sub{font-size:11px;color:#7a8898;margin-bottom:8px}
+  .leg-bottom{
+    display:flex;align-items:center;gap:8px;
+  }
+  .leg-badge{
+    width:24px;height:24px;border-radius:6px;
+    background:#1f7a3f;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:12px;
+  }
+  .leg-pill{
+    background:#e7ebef;color:#1a232e;font-weight:700;
+    padding:5px 10px;border-radius:6px;font-size:12px;
+  }
+  .leg-pill.dark{background:#3a4654;color:#fff}
+  .leg-odd{font-weight:800;color:#12202e;font-size:13px;margin-left:2px}
+  .tick{
+    margin-left:auto;color:#1f7a3f;font-weight:900;font-size:18px;
+  }
+  .coupon-foot{
+    background:#eef2f6;color:#5b6b7d;font-size:11px;
+    text-align:center;padding:10px;
+    border-top:1px solid #d7dee6;
+  }
+
+  .footer-note{
+    margin-top:22px;max-width:440px;text-align:center;
+    color:var(--muted);font-size:12px;line-height:1.5;
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#1a2532;color:#eef2f7;border:1px solid #2a3a4d;
+    padding:12px 16px;border-radius:12px;font-size:13px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:.25s ease;
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+  <div class="demo-banner">DEMO · TASARIM ÖRNEĞİ · GERÇEK BAĞLANTI YOK</div>
+
+  <div class="profile-wrap">
+    <div class="profile">
+      <div class="initials">DB</div>
+      <div class="ring-text">UZMAN ANALİZ · DEMO</div>
+    </div>
+    <div class="verified"><div class="dot">✓</div></div>
+  </div>
+
+  <h1>Demo Analiz <span class="sep">|</span> Resmi Kanal</h1>
+
+  <div class="status">
+    <span class="live-dot"></span>
+    <span>12.480+ Demo Üye</span>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="ficon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ftitle">Profesyonel Analizler</div>
+        <div class="fdesc">Günlük analizli tahminler (demo veriler).</div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="ficon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"/><path d="M10 22h4"/>
+          <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ftitle">Günlük Simüle Getiri</div>
+        <div class="fdesc">Bu bir demo sayfadır; gelir vaadi içermez.</div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="ficon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12a8 8 0 1 1 16 0v5a2 2 0 0 1-2 2h-2v-7h4"/>
+          <path d="M4 12v5a2 2 0 0 0 2 2h2v-7H4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="ftitle">7/24 Demo Destek</div>
+        <div class="fdesc">Örnek destek akışı; gerçek iletişim yoktur.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="cta" id="joinBtn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.2 15c-.2 1-.9 1.2-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.3-.1-.5-.6-.2L7.1 12.1l-4.9-1.5c-1-.3-1.1-1 .2-1.6L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
+    DEMO KANALA KATIL (SAHTE)
+  </button>
+
+  <div class="tabbar">
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Güvenli</span>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Hızlı</span>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      <span>Topluluk</span>
+    </div>
+  </div>
+
+  <!-- Statik kupon görseli (tıklanamaz, demo) -->
+  <div class="coupon" aria-label="Demo kupon görseli">
+    <div class="coupon-head">
+      <span>(4 Maç) 04/11/2026 10:48</span>
+      <span class="earn">596.880,00 TL Kazanç</span>
+    </div>
+    <div class="coupon-meta">
+      <div><span class="label">Toplam Oran</span><b>298,44</b></div>
+      <div><span class="label">Kupon Tutarı</span><b>2.000 TL</b></div>
+    </div>
+
+    <div class="leg">
+      <div class="leg-top">
+        <span class="leg-team">⚽ Al Kuveyt SC - Nasaf</span>
+        <span class="leg-score">MS: 2-3</span>
+      </div>
+      <div class="leg-sub">4 Kasım 2026 19:00</div>
+      <div class="leg-bottom">
+        <span class="leg-badge">3</span>
+        <span class="leg-pill">MS & KG</span>
+        <span class="leg-pill dark">2 & Var</span>
+        <span class="leg-odd">4.46</span>
+        <span class="tick">✓</span>
+      </div>
+    </div>
+
+    <div class="leg">
+      <div class="leg-top">
+        <span class="leg-team">⚽ AL Wahda - AL Khalidiyah</span>
+        <span class="leg-score">MS: 1-2</span>
+      </div>
+      <div class="leg-sub">4 Kasım 2026 19:00</div>
+      <div class="leg-bottom">
+        <span class="leg-badge">3</span>
+        <span class="leg-pill">MS & KG</span>
+        <span class="leg-pill dark">2 & Var</span>
+        <span class="leg-odd">7.87</span>
+        <span class="tick">✓</span>
+      </div>
+    </div>
+
+    <div class="leg">
+      <div class="leg-top">
+        <span class="leg-team">⚽ AL Rayyan - AL Nahda</span>
+        <span class="leg-score">MS: 2-0</span>
+      </div>
+      <div class="leg-sub">4 Kasım 2026 19:00</div>
+      <div class="leg-bottom">
+        <span class="leg-badge">3</span>
+        <span class="leg-pill">MS & KG</span>
+        <span class="leg-pill dark">1 & Yok</span>
+        <span class="leg-odd">2.22</span>
+        <span class="tick">✓</span>
+      </div>
+    </div>
+
+    <div class="leg">
+      <div class="leg-top">
+        <span class="leg-team">⚽ SK Artis Brno - Bohemians P.</span>
+        <span class="leg-score">MS: 1-2</span>
+      </div>
+      <div class="leg-sub">4 Kasım 2026 20:00</div>
+      <div class="leg-bottom">
+        <span class="leg-badge">3</span>
+        <span class="leg-pill">MS/Toplam Gol(3,5)</span>
+        <span class="leg-pill dark">2 & Alt</span>
+        <span class="leg-odd">3.83</span>
+        <span class="tick">✓</span>
+      </div>
+    </div>
+
+    <div class="coupon-foot">Bu kupon görseli tamamen kurgusaldır; gerçek bir bahis kaydı değildir.</div>
+  </div>
+
+  <div class="footer-note">
+    Bu sayfa yalnızca tasarım örneğidir. Gerçek bahis, para transferi, garantili kazanç vaadi veya yönlendirme içermez.
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const toast = document.getElementById("toast");
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+  document.getElementById("joinBtn").addEventListener("click", () => {
+    showToast("Bu bir demo butonudur — hiçbir yere yönlendirmez.");
+  });
+</script>
+</body>
+</html>
